@@ -16,22 +16,39 @@ MODEL = "claude-sonnet-4-20250514"
 MAX_TOKENS = 4096
 TIMEOUT = 300  # 5 minutes timeout for long-running requests
 
-# Placeholder prompts for each turn
-PROMPTS = [
-    "placeholder",
-    "placeholder",
-    "placeholder",
-    "placeholder",
-    "placeholder"
+# Placeholder prompts and system prompts for each turn
+# Each turn can have its own system prompt
+TURNS = [
+    {
+        "system": "placeholder",
+        "user": "placeholder"
+    },
+    {
+        "system": "placeholder",
+        "user": "placeholder"
+    },
+    {
+        "system": "placeholder",
+        "user": "placeholder"
+    },
+    {
+        "system": "placeholder",
+        "user": "placeholder"
+    },
+    {
+        "system": "placeholder",
+        "user": "placeholder"
+    }
 ]
 
-def make_api_request(turn_number, prompt, conversation_history):
+def make_api_request(turn_number, system_prompt, user_prompt, conversation_history):
     """
     Make a single API request to Claude.
 
     Args:
         turn_number: The current turn number (1-5)
-        prompt: The user prompt for this turn
+        system_prompt: The system prompt for this turn
+        user_prompt: The user prompt for this turn
         conversation_history: List of previous messages in the conversation
 
     Returns:
@@ -40,12 +57,13 @@ def make_api_request(turn_number, prompt, conversation_history):
     print(f"\n{'='*60}")
     print(f"TURN {turn_number}/5")
     print(f"{'='*60}")
-    print(f"Sending prompt: {prompt[:100]}{'...' if len(prompt) > 100 else ''}")
+    print(f"System prompt: {system_prompt[:100]}{'...' if len(system_prompt) > 100 else ''}")
+    print(f"User prompt: {user_prompt[:100]}{'...' if len(user_prompt) > 100 else ''}")
 
     # Add the new user message to the conversation
     conversation_history.append({
         "role": "user",
-        "content": prompt
+        "content": user_prompt
     })
 
     try:
@@ -53,6 +71,7 @@ def make_api_request(turn_number, prompt, conversation_history):
         response = client.messages.create(
             model=MODEL,
             max_tokens=MAX_TOKENS,
+            system=system_prompt,
             messages=conversation_history,
             timeout=TIMEOUT
         )
@@ -79,7 +98,7 @@ def main():
     """Main function to execute the 5-turn sequence."""
     print("Starting Multi-Turn API Sequence")
     print(f"Model: {MODEL}")
-    print(f"Number of turns: {len(PROMPTS)}")
+    print(f"Number of turns: {len(TURNS)}")
     print(f"Timeout per request: {TIMEOUT}s")
 
     # Initialize conversation history
@@ -87,8 +106,13 @@ def main():
     responses = []
 
     # Execute each turn sequentially
-    for turn_number, prompt in enumerate(PROMPTS, start=1):
-        response = make_api_request(turn_number, prompt, conversation_history)
+    for turn_number, turn in enumerate(TURNS, start=1):
+        response = make_api_request(
+            turn_number,
+            turn["system"],
+            turn["user"],
+            conversation_history
+        )
         responses.append(response)
 
     print(f"\n{'='*60}")

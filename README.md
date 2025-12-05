@@ -5,6 +5,7 @@ A simple Python script that makes 5 sequential API requests to Claude Sonnet 4 w
 ## Features
 
 - 5 sequential turns with the Claude API
+- **Different system prompt for each turn**
 - Maintains conversation history across turns
 - Extended timeout support (5 minutes per request)
 - Placeholder prompts ready to be customized
@@ -31,17 +32,34 @@ python multi_turn_sequence.py
 
 ## Customizing Prompts
 
-Edit the `PROMPTS` list in `multi_turn_sequence.py` to replace the placeholders with your actual prompts:
+Edit the `TURNS` list in `multi_turn_sequence.py` to replace the placeholders with your actual prompts. Each turn has its own system prompt and user prompt:
 
 ```python
-PROMPTS = [
-    "Your first prompt here",
-    "Your second prompt here",
-    "Your third prompt here",
-    "Your fourth prompt here",
-    "Your fifth prompt here"
+TURNS = [
+    {
+        "system": "Your first system prompt here",
+        "user": "Your first user prompt here"
+    },
+    {
+        "system": "Your second system prompt here",
+        "user": "Your second user prompt here"
+    },
+    {
+        "system": "Your third system prompt here",
+        "user": "Your third user prompt here"
+    },
+    {
+        "system": "Your fourth system prompt here",
+        "user": "Your fourth user prompt here"
+    },
+    {
+        "system": "Your fifth system prompt here",
+        "user": "Your fifth user prompt here"
+    }
 ]
 ```
+
+This allows you to customize both the system behavior and user input for each turn independently.
 
 ## Configuration
 
@@ -54,6 +72,6 @@ You can adjust these settings in the script:
 ## Output
 
 The script will display:
-- Progress for each turn
+- Progress for each turn (turn number, system prompt, user prompt)
 - Preview of each request and response
 - Total conversation statistics at the end
